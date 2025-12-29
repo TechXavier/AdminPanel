@@ -1,0 +1,425 @@
+@use '@coreui/coreui/scss/coreui' as * with (
+  $enable-deprecation-messages: false
+);
+@use '@coreui/chartjs/scss/coreui-chartjs';
+@use 'vendors/simplebar';
+
+body {
+  background-color: var(--cui-tertiary-bg);
+}
+
+.wrapper {
+  width: 100%;
+  padding-inline: var(--cui-sidebar-occupy-start, 0) var(--cui-sidebar-occupy-end, 0);
+  will-change: auto;
+  @include transition(padding 0.15s);
+}
+
+.header > .container-fluid,
+.sidebar-header {
+  min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+.sidebar-brand-full {
+  margin-left: 3px;
+}
+
+.sidebar-header {
+  .nav-underline-border {
+    --cui-nav-underline-border-link-padding-x: 1rem;
+    --cui-nav-underline-border-gap: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+  }
+}
+
+.sidebar-toggler {
+  margin-inline-start: auto;
+}
+
+.sidebar-narrow,
+.sidebar-narrow-unfoldable:not(:hover) {
+  .sidebar-toggler {
+    margin-inline-end: auto;
+  }
+}
+
+.header > .container-fluid + .container-fluid {
+  min-height: 3rem;
+}
+
+.footer {
+  min-height: calc(3rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+@include color-mode(dark) {
+  body {
+    background-color: var(--cui-dark-bg-subtle);
+  }
+
+  .footer {
+    --cui-footer-bg: var(--cui-body-bg);
+  }
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden !important;
+}
+
+/* Main card container */
+.dashboard-card {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 180px);
+  /* adjust as needed */
+  overflow: hidden;
+  min-height: 0 !important;
+}
+
+/* Card body flex container */
+.card-body-flex {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+/* Wrapper */
+.dashboard-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0 !important;
+}
+
+/* Only table scrolls */
+.table-scroll {
+  flex: 1;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  min-height: 0 !important;
+}
+
+/* Pagination stays at bottom inside card */
+.pagination-wrapper {
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: white;
+  flex-shrink: 0;
+}
+
+.goto-page-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  /* centers it */
+  padding-bottom: 10px;
+}
+
+/* Make the modal fully rounded */
+.custom-modal .modal-content {
+  border-radius: 30px !important;
+  padding: 10px 5px;
+}
+
+/* Header spacing */
+.custom-modal .modal-header {
+  border-bottom: none !important;
+  padding: 25px 30px 10px;
+}
+
+.custom-modal .modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Body spacing */
+.custom-modal .modal-body {
+  padding: 5px 30px 20px;
+}
+
+.custom-label {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
+  display: block;
+  color: #333;
+}
+
+/* Fully rounded inputs */
+.custom-input {
+  border-radius: 50px !important;
+  padding: 12px 18px !important;
+  border: 1px solid #d0d0d0 !important;
+}
+
+/* Fully rounded react-select */
+.custom-select .css-13cymwt-control,
+.custom-select .css-1nmdiq5-menu {
+  border-radius: 50px !important;
+}
+
+.custom-select .css-13cymwt-control {
+  padding: 4px 10px !important;
+}
+
+/* Buttons fully rounded */
+.custom-cancel {
+  background-color: #e7e9ef !important;
+  color: #333 !important;
+  border-radius: 50px !important;
+  padding: 10px 26px !important;
+  font-weight: 500 !important;
+  border: none !important;
+}
+
+.custom-save {
+  background-color: #6457f9 !important;
+  border-radius: 50px !important;
+  padding: 10px 30px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* -------------------------------
+   DELETE MODAL — Full Rounded Look
+--------------------------------*/
+.delete-modal .modal-content {
+  border-radius: 28px !important;
+  padding: 8px 0;
+}
+
+/* Rounded Select fields */
+.delete-select .select__control {
+  border-radius: 999px !important;
+  min-height: 48px !important;
+  padding: 4px 10px !important;
+  border-color: #ddd !important;
+  box-shadow: none !important;
+}
+
+.delete-select .select__placeholder {
+  margin-left: 8px;
+}
+
+/* -------------------------------
+   DELETE CONFIRM POPUP
+--------------------------------*/
+.delete-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+.delete-popup {
+  background: white;
+  padding: 32px;
+  width: 380px;
+  text-align: center;
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.delete-popup h5 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #e74a3b;
+}
+
+.delete-popup p {
+  font-size: 16px;
+  margin-bottom: 22px;
+  color: #444;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* Cancel button */
+.btn-cancel {
+  background: #dce0e5;
+  border: none;
+  padding: 10px 26px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #444;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  opacity: 0.9;
+}
+
+/* Delete button */
+.btn-delete {
+  background: #e74a3b;
+  border: none;
+  padding: 10px 26px;
+  font-weight: 600;
+  border-radius: 999px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  opacity: 0.9;
+}
+
+.pagination-wrapper {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.pagination-wrapper .pagination {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.pagination-wrapper .page-item {
+  min-width: 40px;
+  text-align: center;
+}
+
+.goto-page-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* In your CSS file */
+@media (prefers-color-scheme: dark) {
+  .custom-modal .modal-title,
+  .custom-modal .c-modal-title {
+    color: #f8f9fa !important;
+  }
+
+  .delete-modal .modal-title,
+  .delete-modal .c-modal-title {
+    color: #f8f9fa !important;
+  }
+}
+
+/* For manual dark mode toggle */
+html[data-coreui-theme='dark'] .custom-modal .modal-title,
+html[data-coreui-theme='dark'] .custom-modal .c-modal-title {
+  color: #f8f9fa !important;
+}
+
+html[data-coreui-theme='dark'] .delete-modal .modal-title,
+html[data-coreui-theme='dark'] .delete-modal .c-modal-title {
+  color: #f8f9fa !important;
+}
+
+html[data-coreui-theme='dark'] {
+  .custom-label {
+    color: var(--cui-body-color, #f8f9fa) !important;
+  }
+
+  .delete-popup {
+    background: var(--cui-body-bg, #212631);
+    color: var(--cui-body-color, #f8f9fa);
+  }
+
+  .delete-popup p {
+    color: var(--cui-body-color, #b0b0b0);
+  }
+}
+
+.toast-popup {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 500;
+  z-index: 9999;
+  animation: fadeInOut 2s ease;
+}
+
+.toast-popup.success {
+  background: #28a745;
+  color: #fff;
+}
+
+.toast-popup.error {
+  background: #dc3545;
+  color: #fff;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.admin-header-text {
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(
+    90deg,
+    var(--cui-body-color),
+    var(--cui-primary),
+    var(--cui-body-color)
+  );
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation:
+    shine 3.5s linear infinite,
+    pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes shine {
+  from {
+    background-position: 0%;
+  }
+  to {
+    background-position: 200%;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.15);
+  }
+}
